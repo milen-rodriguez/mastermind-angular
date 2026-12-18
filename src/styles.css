@@ -1,1 +1,156 @@
-/* You can add global styles to this file, and also import other style files */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  background-color: #f8fafc;
+  color: #1e293b;
+  min-height: 100vh;
+  line-height: 1.5;
+}
+
+.mm-app {
+  margin: 0 auto;
+  padding: 32px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+h1 {
+  text-align: center;
+  font-size: 24px;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 20px;
+}
+
+h2 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 12px;
+}
+
+.btn-primary {
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+  background: #6366f1;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.15s;
+}
+
+.btn-primary:hover {
+  background: #4f46e5;
+}
+
+.message {
+  margin: 12px 0;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  background: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fecaca;
+}
+
+.message.win {
+  background: #f0fdf4;
+  color: #166534;
+  border: 1px solid #bbf7d0;
+}
+
+/* Toast for successfull actions from https://codefronts.com/try/?c=css-notifications&d=stacked-toast-notifications-css-flexbox */
+.ntf-04a__region {
+  position: fixed;
+  bottom: 24px;
+  inset-inline-end: 24px;
+  display: flex;
+  flex-direction: column-reverse;
+  width: min(340px, calc(100% - 48px));
+  z-index: 9999;
+  pointer-events: none;
+}
+
+.ntf-04a__toast {
+  --acc: #6366f1;
+  --toast-background: #ffffff;
+  --toast-border: #e2e8f0;
+  --toast-text: #1e293b;
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+  padding: 13px 16px;
+  border-radius: 14px;
+  background: var(--toast-background);
+  border: 1px solid var(--toast-border);
+  border-inline-start: 4px solid var(--acc);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+  animation: ntf-04a-in 0.45s cubic-bezier(0.22, 1.2, 0.36, 1) both;
+}
+
+.ntf-04a__toast--success {
+  --acc: #16a34a;
+  --toast-background: #f0fdf4;
+  --toast-border: #bbf7d0;
+  --toast-text: #166534;
+}
+
+.ntf-04a__toast--info {
+  --acc: #6366f1;
+  --toast-background: #eef2ff;
+  --toast-border: #c7d2fe;
+  --toast-text: #3730a3;
+}
+
+.ntf-04a__mark {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--acc);
+}
+
+.ntf-04a__toast span:last-of-type {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ntf-04a__toast b {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--toast-text);
+}
+
+.ntf-04a__toast small {
+  font-size: 12px;
+  color: #64748b;
+}
+
+@keyframes ntf-04a-in {
+  from {
+    opacity: 0;
+    translate: 0 20px;
+    scale: 0.95;
+  }
+}

@@ -1,0 +1,28 @@
+<div id="login-container" class="mm-app">
+  <h2>Sign in</h2>
+  <form id="login-form" (ngSubmit)="onLogin(username.value, password.value)">
+    <label for="login-username">Username:</label>
+    <input #username type="text" id="login-username" required />
+
+    <label for="login-password">Password:</label>
+    <input #password type="password" id="login-password" required />
+
+    <button type="submit" class="btn-primary" [disabled]="isLoading()">
+      @if (isLoading()) {
+        <div class="lds-ring">
+          <div></div>
+          <div></div>
+          <div></div>
+          <div></div>
+        </div>
+      } @else {
+        <span>Sign In</span>
+      }
+    </button>
+  </form>
+  @if (errorMessage()) {
+    <div id="login-message" class="message mm-feedback" role="alert">
+      {{ errorMessage() }}
+    </div>
+  }
+</div>

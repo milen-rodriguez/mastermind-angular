@@ -1,0 +1,78 @@
+<div class="mm-app" id="register-container">
+  <div>
+    <h2>Registration</h2>
+    <form [formGroup]="registerForm" (ngSubmit)="register()" novalidate>
+      <div>
+        <label>Username:</label>
+        <input
+          type="text"
+          autocomplete="username"
+          formControlName="username"
+          (blur)="validateUsername()"
+        />
+        @if (
+          registerForm.controls.username.hasError('required') &&
+          registerForm.controls.username.touched
+        ) {
+          <span>Username is required.</span>
+        } @else if (registerForm.controls.username.hasError('maxlength')) {
+          <span>Username is too long.</span>
+        } @else if (showInvalidUsername()) {
+          <span>Taken username. try a different one.</span>
+        }
+      </div>
+
+      <div>
+        <label>Email:</label>
+        <input type="email" autocomplete="email" formControlName="email" />
+        @if (registerForm.controls.email.invalid && registerForm.controls.email.touched) {
+          @if (registerForm.controls.email.hasError('required')) {
+            <span>Email is required.</span>
+          } @else if (registerForm.controls.email.hasError('email')) {
+            <span>Invalid email format.</span>
+          }
+        }
+      </div>
+
+      <div>
+        <label>Password:</label>
+        <input type="password" autocomplete="password" formControlName="password" />
+        @if (registerForm.controls.password.invalid && registerForm.controls.password.touched) {
+          @if (registerForm.controls.password.hasError('required')) {
+            <span>Password is required.</span>
+          } @else if (registerForm.controls.password.hasError('minlength')) {
+            <span>Password must be at least 6 characters.</span>
+          }
+        }
+      </div>
+
+      <div>
+        <label>Repeat password:</label>
+        <input
+          type="password"
+          autocomplete="passwordConfirmation"
+          formControlName="passwordConfirmation"
+        />
+        @if (
+          registerForm.hasError('passwordMismatch') &&
+          registerForm.controls.passwordConfirmation.touched
+        ) {
+          <span>Passwords do not match.</span>
+        }
+      </div>
+
+      <div class="mm-actions">
+        <button
+          type="submit"
+          class="btn-primary"
+          [disabled]="registerForm.invalid || showInvalidUsername()"
+        >
+          Register
+        </button>
+      </div>
+    </form>
+    @if (showErrorFeedback()) {
+      <div class="message mm-feedback" role="alert">There was an error. Please try again.</div>
+    }
+  </div>
+</div>

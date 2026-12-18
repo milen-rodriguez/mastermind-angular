@@ -1,0 +1,110 @@
+<div class="mm-app" id="game-container">
+  <h1>Mastermind</h1>
+
+  @if (!gameState()) {
+    <button type="button" class="btn-primary btn-block" (click)="startGame()">Start game</button>
+  }
+
+  @if (errorMessage()) {
+    <div class="message mm-feedback">{{ errorMessage() }}</div>
+  }
+
+  @if (gameState(); as state) {
+    <div class="game-board-card">
+      <div class="palette-section">
+        <span class="section-label">Pick a color</span>
+        <div class="palette mm-palette">
+          @for (color of colors; track color.id) {
+            <button
+              type="button"
+              class="mm-swatch {{ color.name }}"
+              [title]="color.name"
+              [attr.aria-label]="color.name"
+              [disabled]="state.status !== 'playing'"
+              (click)="pickColor(color.id)"
+            ></button>
+          }
+        </div>
+      </div>
+
+      <div class="current-guess-section">
+        <div class="guess-slots-wrapper">
+          <div class="mm-current">
+            @for (index of slots; track index) {
+              <div [class]="getSlotClass(index)"></div>
+            }
+          </div>
+
+          <button
+            type="button"
+            class="btn-icon"
+            title="Undo last color pick"
+            aria-label="Undo last color pick"
+            [disabled]="currentGuess().length === 0 || state.status !== 'playing'"
+            (click)="undoColor()"
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M3 7v6h6"></path>
+              <path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"></path>
+            </svg>
+          </button>
+        </div>
+
+        @if (state.status === 'playing') {
+          <div class="guess-actions">
+            <button
+              type="button"
+              class="btn-primary btn-block"
+              [disabled]="currentGuess().length !== state.codeLength"
+              (click)="submitGuess()"
+            >
+              Guess
+            </button>
+            <span class="attempts-remaining">({{ state.attemptsLeft }} left)</span>
+          </div>
+        }
+      </div>
+    </div>
+
+    @if (state.status === 'won') {
+      <div class="message mm-feedback win">{{ resultMessage() }}</div>
+    } @else if (state.status === 'lost') {
+      <div class="message mm-feedback lose">{{ resultMessage() }}</div>
+    }
+
+    @if (state.status !== 'playing') {
+      <button type="button" class="btn-primary" id="restart-game-btn" (click)="startGame()">
+        Play again
+      </button>
+    }
+
+    <div class="history">
+      <h2>History</h2>
+      <div class="mm-board">
+        @for (item of history(); track $index) {
+          <div class="mm-guess-row">
+            <div class="mm-guess-pegs">
+              @for (colorId of item.guess; track $index) {
+                <span class="mm-peg {{ getColorName(colorId) }}"></span>
+              }
+            </div>
+            <div class="mm-feedback-pegs">
+              @for (peg of getFeedbackPegs(item); track $index) {
+                <span class="mm-fpeg {{ peg }}"></span>
+              }
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  }
+</div>

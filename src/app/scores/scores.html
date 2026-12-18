@@ -1,0 +1,63 @@
+<div id="records-container">
+  @if (showError()) {
+    <div class="message mm-feedback" role="alert">Could not load scores. Please try again later.</div>
+  }
+  <div class="table-wrap">
+    <div class="table-header">
+      <h2 class="table-title">Global Scores</h2>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th data-col="0"></th>
+          <th data-col="1">User</th>
+          <th data-col="2" data-type="number">Points</th>
+          <th data-col="3" data-type="attempts">Attempts</th>
+          <th data-col="4" data-type="number">Play time (s)</th>
+          <th data-col="5">Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (score of globalScores(); track $index) {
+          <tr>
+            <td>{{ $index + 1 }}</td>
+            <td>{{ score.username }}</td>
+            <td>{{ score.score }}</td>
+            <td>{{ score.attempts }}</td>
+            <td>{{ score.disposedTime | duration }}</td>
+            <td>{{ score.recordDate * 1000 | date: 'dd/MM/yyyy HH:mm' }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  @if (isAuthenticated()) {
+    <div class="table-wrap">
+      <div class="table-header">
+        <h2 class="table-title">Your Scores</h2>
+      </div>
+      <table id="records-table">
+        <thead>
+          <tr>
+            <th data-col="0"></th>
+            <th data-col="1" data-type="number">Points</th>
+            <th data-col="2" data-type="attempts">Attempts</th>
+            <th data-col="3" data-type="number">Play time</th>
+            <th data-col="4">Date</th>
+          </tr>
+        </thead>
+        <tbody id="records-table-body">
+          @for (score of userScores(); track $index) {
+            <tr>
+              <td>{{ $index + 1 }}</td>
+              <td>{{ score.score }}</td>
+              <td>{{ score.attempts }}</td>
+              <td>{{ score.disposedTime | duration }}</td>
+              <td>{{ score.recordDate * 1000 | date: 'dd/MM/yyyy HH:mm' }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

@@ -1,0 +1,66 @@
+<div id="home-container" class="view mm-app">
+  @if (currentAlert(); as alert) {
+    <div class="ntf-04a__region" role="status" aria-live="polite">
+      <div class="ntf-04a__toast {{ alert.toastClass }}">
+        <span class="ntf-04a__mark" aria-hidden="true"></span>
+        <span class="ntf-04a__content">
+          <b>{{ alert.message }}</b>
+        </span>
+      </div>
+    </div>
+  }
+  <section class="home-hero">
+    <h1>Mastermind: Guess the colors</h1>
+    <p class="hero-tagline mm-goal">
+      Find out the secret combination of <strong>4 colors</strong> with a maximum of
+      <strong>12 attempts</strong>.
+    </p>
+
+    <div class="hero-action mm-actions">
+      <button type="button" class="btn-primary" (click)="redirectToPlay()">Play now!</button>
+    </div>
+
+    <div class="rules-card">
+      <h3>Rules</h3>
+      <div class="rules-grid">
+        <div class="rule-item">
+          <span class="peg-sample colors">🎨</span>
+          <div>
+            <strong>5 Colors</strong>
+            <p>Red, green, blue, yellow and white (they can repeat).</p>
+          </div>
+        </div>
+
+        <div class="rule-item">
+          <span class="peg-sample black-peg">⚫</span>
+          <div>
+            <strong>Black peg</strong>
+            <p>
+              It means you correctly guessed one color in
+              <em>one correct position</em>.
+            </p>
+          </div>
+        </div>
+
+        <div class="rule-item">
+          <span class="peg-sample white-peg">⚪</span>
+          <div>
+            <strong>White peg</strong>
+            <p>You guessed one color but in a <em>different position</em>.</p>
+          </div>
+        </div>
+
+        <div class="rule-item">
+          <span class="rule-icon">❓</span>
+          <div>
+            <strong>Clues are orderless</strong>
+            <p>
+              The black and white pegs won't reflect the position of the colors you guessed. So be
+              careful!
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

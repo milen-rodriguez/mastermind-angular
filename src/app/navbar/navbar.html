@@ -1,0 +1,17 @@
+<header>
+  <nav class="nav">
+    <div class="nav-left nav-list">
+      <button routerLink="home" routerLinkActive="active" class="nav-link">Home</button>
+      <button routerLink="play" routerLinkActive="active" class="nav-link">Play</button>
+      <button routerLink="scores" routerLinkActive="active" class="nav-link">Scores</button>
+    </div>
+    <div class="nav-right nav-list">
+      @if (!isAuthenticated()) {
+        <button routerLink="signin" routerLinkActive="active" class="nav-link">Sign In</button>
+        <button routerLink="register" routerLinkActive="active" class="nav-link">Register</button>
+      } @else {
+        <button class="nav-link" (click)="onLogout()">Logout</button>
+      }
+    </div>
+  </nav>
+</header>
